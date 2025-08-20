@@ -6,7 +6,7 @@ import { SearchMoviesDto } from './app.search-dto';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get() // .?q=
+  @Get() // .?query= &limit= &page=
   search(@Query() searchQuery: SearchMoviesDto): Promise<any[]> {
     return this.appService.SearchMovies(searchQuery);
   }

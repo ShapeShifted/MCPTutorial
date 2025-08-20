@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { DatabaseService } from './db.service';
 import { SearchMoviesDto } from './app.search-dto';
 
@@ -50,7 +50,12 @@ export class AppService {
     ];
 
 
-    const results = await movies.aggregate(pipeline).toArray();
+    const results = await movies.aggregate(pipeline).toArray()
+    .catch((error) => {
+        console.log(`Failed to execute due to: ${error.message}`);
+
+        throw new InternalServerErrorException('An error occurred while searching for movies.');
+      });
     return results;
 
   }
