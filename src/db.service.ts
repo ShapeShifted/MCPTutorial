@@ -20,7 +20,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         // Pick your default database here
         this.db = this.dbconnection.db('sample_db');
 
-        console.log("Database connected successfully");
+        console.log("MongoDB Database connected successfully");
         return this.dbconnection;
     }
 
